@@ -30,9 +30,15 @@ function revealOnScroll(root: HTMLElement): () => void {
     items.forEach(el => el.classList.add('is-in'));
     return () => {};
   }
+  // Content is only hidden for the reveal once this runs, so it never stays blank without JS.
+  root.classList.add('infa-anim');
   const timers: number[] = [];
+  // Safety net: show everything anyway if the observer never fires (background tab, odd browsers).
+  let fired = false;
+  timers.push(window.setTimeout(() => !fired && items.forEach(el => el.classList.add('is-in')), 4000));
   const io = new IntersectionObserver(
     entries => {
+      fired = true;
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const target = entry.target as HTMLElement;

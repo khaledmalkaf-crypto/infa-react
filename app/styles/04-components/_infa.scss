@@ -86,10 +86,10 @@
 }
 
 /* scroll reveal */
-.infa [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-.infa [data-reveal].is-in { opacity: 1; transform: none; }
-.infa [data-reveal="left"] { transform: translateX(-36px); }
-.infa [data-reveal="zoom"] { transform: scale(.94); }
+.infa.infa-anim [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.infa.infa-anim [data-reveal].is-in { opacity: 1; transform: none; }
+.infa.infa-anim [data-reveal="left"] { transform: translateX(-36px); }
+.infa.infa-anim [data-reveal="zoom"] { transform: scale(.94); }
 @media (prefers-reduced-motion: reduce) {
   .infa [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
